@@ -13,8 +13,8 @@ ensure_index() {
     cat > exp-index.md <<'EOF'
 # 实验索引
 
-| 名称 | 描述 | Git地址 | 状态 | 父实验 | 创建时间 |
-|------|------|---------|------|--------|----------|
+| 名称 | 描述 | Git地址 | 状态 | 父实验 | 创建时间 | 总结 |
+|------|------|---------|------|--------|----------|------|
 EOF
     info "已创建 exp-index.md"
 }
@@ -26,7 +26,7 @@ is_worktree() { local d="$(exp_dir "$1")"; [[ -f "$d/.git" ]]; }
 
 add_to_index() {
     local name="$1" desc="$2" git="$3" status="$4" parent="${5:--}"
-    printf '| %s | %s | %s | %s | %s | %s |\n' \
+    printf '| %s | %s | %s | %s | %s | %s |  |\n' \
         "$name" "$desc" "$git" "$status" "$parent" "$(today)" >> exp-index.md
 }
 
@@ -41,15 +41,16 @@ parse_field() {
 # 更新索引行（可同时更新状态和 Git地址）
 update_index() {
     local name="$1" new_status="$2" new_git="${3:-}"
-    local desc git_addr parent created
+    local desc git_addr parent created summary
     desc="$(parse_field "$name" 2)"
     git_addr="$(parse_field "$name" 3)"
     parent="$(parse_field "$name" 5)"
     created="$(parse_field "$name" 6)"
+    summary="$(parse_field "$name" 7)"
     [[ -n "$new_git" ]] && git_addr="$new_git"
     remove_from_index "$name"
-    printf '| %s | %s | %s | %s | %s | %s |\n' \
-        "$name" "$desc" "$git_addr" "$new_status" "$parent" "$created" >> exp-index.md
+    printf '| %s | %s | %s | %s | %s | %s | %s |\n' \
+        "$name" "$desc" "$git_addr" "$new_status" "$parent" "$created" "$summary" >> exp-index.md
 }
 
 # ── 目录结构 ──
