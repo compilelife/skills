@@ -65,7 +65,7 @@ description: |
 每个阶段一个章节，包含：
 - 意图说明（为什么需要这一步）
 - 核心公式（LaTeX）
-- 计算分支图（mermaid flowchart）
+- 关键原理解释
 - 关键参数速查表
 
 ## N+1. 辅助机制
@@ -78,16 +78,7 @@ description: |
 
 ## 图形选择指南
 
-使用 markdown-viewer skill 中合适的图形类型：
-
-| 需要表达的内容 | 推荐图形类型 | 子技能 |
-|---|---|---|
-| 模块在系统中的位置 | 架构管线图 | `architecture` pipeline layout |
-| 函数控制流、分支逻辑 | 流程图 | `mermaid-expert` flowchart |
-| 算法阶段串联 | 阶段流水线 | `mermaid-expert` flowchart LR |
-| 条件触发逻辑 | 决策树 | `mermaid-expert` flowchart |
-| 概念关系、信号组合 | 关系图 | `mermaid-expert` flowchart |
-| 区间/范围示意 | 区间图 | `mermaid-expert` flowchart |
+阅读 markdown-viewer skill，选择合适的图形类型
 
 ## 写作步骤
 
